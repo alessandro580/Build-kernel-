@@ -32,7 +32,7 @@ jobs:
 
       - name: Clone kernel source
         run: |
-          git clone https://github.com/felipeskyy/kernel_motorola_sm6225.git -b lineage-23.1-ak3 kernel_src
+          git clone https://github.com/alessandro580/android_kernel_motorola_sm6225.git -b lineage-23.0 kernel_src
 
       - name: Clone AnyKernel3
         run: |
@@ -47,6 +47,8 @@ jobs:
             arch/arm64/configs/vendor/ext_config/moto-bengal.config \
             arch/arm64/configs/vendor/ext_config/guamp-default.config
           cp .config arch/arm64/configs/vendor/guamp-perf_defconfig
+          rm -r KernelSU-Next
+          curl -LSs "https://raw.githubusercontent.com/KernelSU-Next/KernelSU-Next/next/kernel/setup.sh" | bash -s legacy
 
           # Set environment for compilation
           export PATH="$PWD/../toolchain/clang/bin:$PATH"
