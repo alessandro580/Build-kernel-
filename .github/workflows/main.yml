@@ -32,7 +32,7 @@ jobs:
 
       - name: Clone kernel source
         run: |
-          git clone https://github.com/alessandro580/android_kernel_motorola_sm6225.git -b lineage-23.0 kernel_src
+          git clone https://github.com/LineageOS/android_kernel_samsung_universal9830 -b lineage-24.0 kernel_src
 
       - name: Clone AnyKernel3
         run: |
@@ -42,11 +42,10 @@ jobs:
         run: |
           cd kernel_src
           # Merge kernel configs
-          ./scripts/kconfig/merge_config.sh \
-            arch/arm64/configs/vendor/bengal-perf_defconfig \
-            arch/arm64/configs/vendor/ext_config/moto-bengal.config \
-            arch/arm64/configs/vendor/ext_config/guamp-default.config
-          cp .config arch/arm64/configs/vendor/guamp-perf_defconfig
+          ./scripts/kconfig/merge_config.sh -m \
+            arch/arm64/configs/exynos9830_defconfig \
+            arch/arm64/configs/r8s.config
+          mv .config arch/arm64/configs/r8s_defconfig
           rm -r KernelSU-Next
           curl -LSs "https://raw.githubusercontent.com/KernelSU-Next/KernelSU-Next/next/kernel/setup.sh" | bash -s legacy
 
@@ -61,7 +60,7 @@ jobs:
 
           # Clean and build
           make mrproper
-          make O=out ARCH=arm64 vendor/guamp-perf_defconfig
+          make O=out ARCH=arm64 r8s_defconfig
           make O=out -j$(nproc --all)
 
       - name: Setup AnyKernel
